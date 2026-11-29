@@ -237,6 +237,7 @@ function DetailRow({
 export default function Home() {
   const [canAccessAdmin, setCanAccessAdmin] = useState(false);
 
+  const [rngAccess,setRngAccess] = useState(false);
   // Reuse the exact staff permissions RPC used by /admin/dashboard.
   useEffect(() => {
     let alive = true;
@@ -245,9 +246,11 @@ export default function Home() {
     async function checkStaffAccess() {
       const currentRequest = ++requestId;
       setCanAccessAdmin(false);
+      setRngAccess(false);
       const { data: authData, error: authError } = await supabase.auth.getUser();
       if (!alive || currentRequest !== requestId || authError || !authData.user) return;
 
+      setRngAccess(authData.user.id === "f4ce8a9d-4c39-4a26-9ad7-60470952a874");
       const { data, error } = await supabase.rpc("ihps_my_staff_access");
       if (!alive || currentRequest !== requestId || error) return;
       const access = (data ?? []) as { is_founder: boolean; list_id: string | null }[];
@@ -837,6 +840,8 @@ export default function Home() {
             })}
             <Link href="/leaderboards" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">LEADERBOARDS</Link>
             <Link href="/submit" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">SUBMIT A RECORD</Link>
+            <Link href="/rng" className="rounded-lg bg-ihps-500 px-3 py-2.5 font-extrabold text-white">RNG BETA</Link>
+            {rngAccess && <Link href="/rng-test" className="rounded-lg bg-ihps-500 px-3 py-2.5 font-extrabold text-white">RNG TEST</Link>}
             {canAccessAdmin && (
               <Link href="/admin/dashboard" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-ihps-400 transition hover:bg-[#36363f] hover:text-ihps-300 sm:px-4 sm:text-sm">ADMIN DASHBOARD</Link>
             )}
