@@ -1,36 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# ihPS public RNG integration — limited beta
+Copy the folders and next.config.ts into the original website root (merge folders). Keep private-rng/game.html and all existing public/rng-media and animations assets. app/page.tsx is based on the supplied source and adds RNG BETA navigation. If you have edited it since uploading, merge just the new Link instead.
+Run supabase/rng-beta.sql in the original Supabase SQL Editor. It uses the original developer UID. Do not run ihps-schema.sql. Existing staging SQL tables are reused. SQL runs in a transaction. Back up production database before migration.
+Run npm.cmd run dev and open /rng. Test login, roll, discard, two accounts observing a global realm, grant/revoke and cooldown. Then npm.cmd run build. Commit only after tests pass. No new dependencies.
+Public interface uses the supplied prototype HTML, but merchant progression, crafting, equipment, RobTop quest, collection history and unsupported realm mechanics are not authoritative yet. Public shop is restricted to six server-priced realm items; full prototype is accessible via local sandbox. Sandbox saves are separate and never imported. Global merchant event is recorded but does not yet force the actual Zolguroth shop. Global events tick when players are connected, not via Cron. Global countdown is based on server event end; entrances consume part of that time. Leaderboard is basic, excludes original developer, and uses UID labels. No live database or browser testing was performed. Do not treat this as a fully integrated production economy.
+Git: git add app/page.tsx app/rng/page.tsx app/api/rng/route.ts private-rng/public-game.html public/rng/zero.jpg supabase/rng-beta.sql next.config.ts ; also add any required existing private-rng/game.html, media and dependency changes not already tracked. Review git diff --cached --stat before committing. Git revert does not undo SQL.

@@ -12,8 +12,65 @@ const categories:Record<string,string[]> = {
   "Challenge Completions":["Masochist","Challenge Obliterator","Challenge Destroyer","Challenge Killer"],
   "Creators & Verifiers":["Hellraiser","Hellbringer","Sadist","Sadomasochist","Tormentor","Visionary"],
   "Ultimate":["Omni-Slayer"],
+  "ihPS RNG":["The Dedicated", "The Obsessed", "The Unrelenting", "The Persistent", "The Tireless", "The Eternal", "The Fortunate", "Heaven\u2019s Favorite", "The Unfathomable", "Against All Odds", "The Immortal", "The Inconceivable", "Beyond Comprehension", "The Maniac", "The Severed", "The Sociopath", "The All-Seeing", "The Annihilator", "The Omnipotent", "The Tormentor", "Conqueror of the Impossible", "The Gilded", "The Corrupted", "The Disembodied", "Child of the Void", "The Prismatic", "The Perfectionist", "The Abomination", "Demonologist", "The Challenger", "The Collector", "The Flawless", "The Absolute", "The Machinist", "The Condemned", "The Forgotten", "The Drowned", "The Bloodstained", "The Wanderer", "The Damned", "The Hollow", "The Enlightened", "Witness of Nothingness", "The Millionaire", "The Magnate", "The Heretic", "The Forgemaster", "The Almighty", "The Shadow", "The Chosen", "The Insider", "The Resolute", "The Ascendant", "The Transcendent", "UNDEFINED"],
 };
 const descriptions:Record<string,string>={
+ "The Dedicated":"Roll 1000 times",
+ "The Obsessed":"Roll 10000 times",
+ "The Unrelenting":"Roll 50000 times",
+ "The Persistent":"Roll 500000 times",
+ "The Tireless":"Roll 1000000 times",
+ "The Eternal":"Roll 10000000 times",
+ "The Fortunate":"Obtain a combined 1 in 100000+ card",
+ "Heaven\u2019s Favorite":"Obtain a combined 1 in 1000000+ card",
+ "The Unfathomable":"Obtain a combined 1 in 10000000+ card",
+ "Against All Odds":"Obtain a combined 1 in 100000000+ card",
+ "The Immortal":"Obtain a combined 1 in 1000000000+ card",
+ "The Inconceivable":"Obtain a combined 1 in 100000000000+ card",
+ "Beyond Comprehension":"Obtain a combined 1 in 1000000000000+ card",
+ "The Maniac":"Obtain MANIA",
+ "The Severed":"Obtain SEVER",
+ "The Sociopath":"Obtain SOCIOPATHY",
+ "The All-Seeing":"Obtain THE PANOPTICON",
+ "The Annihilator":"Obtain PULVERIZE",
+ "The Omnipotent":"Obtain OmniWave",
+ "The Tormentor":"Obtain torture",
+ "Conqueror of the Impossible":"Obtain both ILL cards",
+ "The Gilded":"Obtain 100 Golden cards",
+ "The Corrupted":"Obtain 50 Corrupted cards",
+ "The Disembodied":"Obtain 25 Ethereal cards",
+ "Child of the Void":"Obtain 10 Void cards",
+ "The Prismatic":"Obtain every mutation",
+ "The Perfectionist":"Discover all six variants of one card",
+ "The Abomination":"Obtain a Void ILL card",
+ "Demonologist":"Complete Normal Demon Index",
+ "The Challenger":"Complete Normal Challenge Index",
+ "The Collector":"Complete Normal Index",
+ "The Flawless":"Complete any mutated Index",
+ "The Absolute":"Complete all six Indexes",
+ "The Machinist":"Personally witness THE FACTORY",
+ "The Condemned":"Personally witness THE PRISON",
+ "The Forgotten":"Personally witness COGNITOHAZARD",
+ "The Drowned":"Personally witness THE ABYSS",
+ "The Bloodstained":"Personally witness BLOOD MOON",
+ "The Wanderer":"Personally witness ETHEREAL PLANE",
+ "The Damned":"Personally witness PURGATORY",
+ "The Hollow":"Personally witness THE VOID",
+ "The Enlightened":"Personally witness DIVINITY",
+ "Witness of Nothingness":"Personally witness O B L I V I O N",
+ "The Millionaire":"Earn 1000000 lifetime fragments",
+ "The Magnate":"Earn 100000000 lifetime fragments",
+ "The Heretic":"Discard a combined 1B+ card",
+ "The Forgemaster":"Craft five different gauntlets",
+ "The Almighty":"Craft OBLIVION",
+ "The Shadow":"Personally unlock or encounter wraith",
+ "The Chosen":"Personally unlock or encounter zolguroth",
+ "The Insider":"Personally unlock or encounter robert",
+ "The Resolute":"Complete 500 quests",
+ "The Ascendant":"Maintain a 100-day streak",
+ "The Transcendent":"Unlock all 99 standard achievements",
+ "UNDEFINED":"Personally witness UNDEFINED",
+
  "Founder":"Official founder of ihPS (staff-assigned)",
  "Administrator":"Currently holds ihPS administrator permissions",
  "Demon List Mod":"Currently moderates the Demon List",
@@ -73,7 +130,7 @@ export function PlayerTagSelector({userId}:{userId:string}){
  const owned=new Set(tags.map(t=>t.tag));
  const visibleCategories=Object.entries(categories)
   .map(([category,names])=>({category,names:names.filter(name=>owned.has(name))}))
-  .filter(group=>group.names.length>0);
+  .filter(group=>group.names.length>0 || group.category==="ihPS RNG");
  async function equip(tag:string|null){
   setBusy(true);setError("");
   const {error:e}=await supabase.rpc("ihps_equip_tag",{p_tag:tag});
@@ -92,6 +149,7 @@ export function PlayerTagSelector({userId}:{userId:string}){
    <p className="mt-4 rounded-lg border border-white/10 bg-[#111115] p-4 text-sm text-gray-400">You don&apos;t currently have any unlocked tags. They&apos;ll appear here automatically when you qualify.</p>
    :<div className="mt-4 space-y-5">{visibleCategories.map(({category,names})=><div key={category}>
     <h3 className="mb-2 text-sm font-black text-ihps-400">{category.toUpperCase()}</h3>
+    {names.length===0&&<p className="text-sm text-gray-400">Claim achievement rewards in RNG to unlock tags here.</p>}
     <div className="space-y-2">{names.map(name=><div key={name} className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-[#111115] p-3">
      <div className="group relative min-w-0" title={descriptions[name]??name} tabIndex={0} aria-label={`${name}: ${descriptions[name]??name}`}>
       <p className="cursor-help font-semibold text-white decoration-dotted underline-offset-4 group-hover:underline group-focus:underline">{name}</p>
