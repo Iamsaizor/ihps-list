@@ -294,6 +294,7 @@ export default function Home() {
   const [activeList, setActiveList] =
     useState("demon");
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [openDropdown, setOpenDropdown] =
     useState<string | null>(null);
 
@@ -815,16 +816,16 @@ export default function Home() {
       ====================================================== */}
 
       <header className="relative z-40 border-b border-white/10 bg-[#17171b] px-4 py-3 lg:px-7">
-        <div className="mx-auto flex max-w-[1900px] flex-wrap items-center gap-3 lg:gap-6">
-          <h1 className="mr-2 text-3xl font-black tracking-tight text-ihps-500">ihPS</h1>
-          <nav className="flex flex-wrap items-center gap-2" aria-label="Main navigation">
+        <div className="mx-auto flex max-w-[1900px] flex-wrap items-center gap-2 lg:gap-6">
+          <h1 className="order-0 mr-2 text-2xl lg:text-3xl font-black tracking-tight text-ihps-500">ihPS</h1>
+          <nav className="order-2 grid w-full grid-cols-3 items-center gap-1.5 lg:order-none lg:flex lg:w-auto lg:flex-wrap lg:gap-2" aria-label="Main navigation">
             <div className="relative" onClick={(event) => event.stopPropagation()} onMouseEnter={() => setOpenDropdown("demon")} onMouseLeave={() => setOpenDropdown(null)}>
               <button
                 type="button"
                 aria-haspopup="menu"
                 aria-expanded={openDropdown === "demon"}
                 onClick={() => setOpenDropdown(openDropdown === "demon" ? null : "demon")}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-extrabold transition sm:px-4 sm:text-sm ${activeList === "demon" || activeList === "future-demon" ? "bg-ihps-500 text-white" : "bg-[#29292f] text-gray-400 hover:text-white"}`}
+                className={`flex w-full items-center justify-center gap-1 rounded-lg px-1 py-2.5 text-[10px] font-extrabold transition sm:px-4 sm:text-sm lg:w-auto lg:gap-2 ${activeList === "demon" || activeList === "future-demon" ? "bg-ihps-500 text-white" : "bg-[#29292f] text-gray-400 hover:text-white"}`}
               >
                 DEMON LIST <span className="text-xs" aria-hidden="true">{openDropdown === "demon" ? "▴" : "▾"}</span>
               </button>
@@ -851,10 +852,11 @@ export default function Home() {
               if (!list) return null;
               const isActive = activeList === slug;
               return <button key={list.id} type="button" onClick={() => changeList(slug)}
-                className={`rounded-lg px-3 py-2.5 text-xs font-extrabold transition sm:px-4 sm:text-sm ${isActive ? "bg-ihps-500 text-white" : "bg-[#29292f] text-gray-400 hover:text-white"}`}>
+                className={`rounded-lg px-1 py-2.5 text-[10px] font-extrabold transition sm:px-4 sm:text-sm ${isActive ? "bg-ihps-500 text-white" : "bg-[#29292f] text-gray-400 hover:text-white"}`}>
                 {slug === "challenge" ? "CHALLENGE LIST" : "IMPOSSIBLE LIST"}
               </button>;
             })}
+            <div className={`${mobileNavOpen ? "flex" : "hidden"} col-span-3 flex-col gap-2 rounded-lg bg-[#202025] p-2 lg:contents`}>
             <Link href="/leaderboards" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">LEADERBOARDS</Link>
             <Link href="/submit" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">SUBMIT A RECORD</Link>
             <div className="relative" onClick={(event) => event.stopPropagation()}>
@@ -867,13 +869,16 @@ export default function Home() {
             {canAccessAdmin && (
               <Link href="/admin/dashboard" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-ihps-400 transition hover:bg-[#36363f] hover:text-ihps-300 sm:px-4 sm:text-sm">ADMIN DASHBOARD</Link>
             )}
+            <a href="https://discord.gg/726ESqR3KZ" target="_blank" rel="noopener noreferrer" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-bold text-gray-300 lg:hidden">DISCORD</a>
+            </div>
           </nav>
-          <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
-            <a href="https://discord.gg/726ESqR3KZ" target="_blank" rel="noopener noreferrer" title="Join ihPS Discord" aria-label="Join ihPS Discord" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ihps-500 text-white hover:bg-ihps-600">
+          <div className="order-1 ml-auto flex min-w-0 items-center gap-2 lg:order-none sm:gap-3">
+            <a href="https://discord.gg/726ESqR3KZ" target="_blank" rel="noopener noreferrer" title="Join ihPS Discord" aria-label="Join ihPS Discord" className="hidden lg:flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ihps-500 text-white hover:bg-ihps-600">
               <svg className="h-6 w-6" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true"><path d="M104.4 8.54a102.6 102.6 0 0 0-25.4-7.9 71.9 71.9 0 0 0-3.25 6.7 95.5 95.5 0 0 0-28.6 0 71.8 71.8 0 0 0-3.3-6.7 102.7 102.7 0 0 0-25.4 7.9C2.4 32.5-1.9 55.8.3 78.8a103.2 103.2 0 0 0 31.2 15.7 76.2 76.2 0 0 0 6.7-10.9 66.8 66.8 0 0 1-10.5-5.1c.9-.6 1.7-1.3 2.5-1.9a73.2 73.2 0 0 0 66.8 0c.8.6 1.6 1.3 2.5 1.9a66.9 66.9 0 0 1-10.5 5.1 76 76 0 0 0 6.7 10.9 103 103 0 0 0 31.2-15.7c2.7-26.7-4.6-49.8-22.5-70.3ZM42.5 65.3c-6.1 0-11.1-5.6-11.1-12.4s4.9-12.4 11.1-12.4c6.2 0 11.2 5.6 11.1 12.4 0 6.8-4.9 12.4-11.1 12.4Zm42.1 0c-6.1 0-11.1-5.6-11.1-12.4s4.9-12.4 11.1-12.4c6.2 0 11.2 5.6 11.1 12.4 0 6.8-4.9 12.4-11.1 12.4Z"/></svg>
             </a>
             <NotificationBell />
             <AccountHeader />
+            <button type="button" aria-label="Toggle navigation" aria-expanded={mobileNavOpen} onClick={(event) => { event.stopPropagation(); setMobileNavOpen(!mobileNavOpen); setOpenDropdown(null); }} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#29292f] lg:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">{mobileNavOpen ? <path d="M6 6l12 12M18 6L6 18"/> : <path d="M3 6h18M3 12h18M3 18h18"/>}</svg></button>
           </div>
         </div>
       </header>
