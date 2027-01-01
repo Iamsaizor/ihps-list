@@ -6,6 +6,380 @@ type Section = { heading: string; rules: Rule[] };
 type ListRules = { title: string; subtitle: string; sections: Section[] };
 
 const RULES: Record<string, ListRules> = {
+  "records": {
+  "title": "Record Submission Guidelines",
+  "subtitle": "Official evidence and legitimacy requirements for Demon and Challenge List records.",
+  "sections": [
+    {
+      "heading": "General Eligibility",
+      "rules": [
+        {
+          "title": "Eligible lists",
+          "description": "Only Demon and Challenge List records use these rules. ILL records have separate guidelines. Future Demon List records cannot be submitted."
+        },
+        {
+          "title": "Legitimacy",
+          "description": "Records must be legitimate, continuous attempts from 0% on the approved gameplay version."
+        },
+        {
+          "title": "Submission tiers",
+          "description": "Tier 1 applies to positions 1–5; Tier 2 applies to positions 6 and below, based on placement at submission."
+        },
+        {
+          "title": "Duplicate records",
+          "description": "An existing accepted 100% completion prevents another scoring submission on that level."
+        },
+        {
+          "title": "Completion requirements",
+          "description": "Challenge records must reach 100%. Demon partials qualify for points at the designated list percentage."
+        }
+      ]
+    },
+    {
+      "heading": "Tier 1 Evidence",
+      "rules": [
+        {
+          "title": "Completion video",
+          "description": "Provide footage of the successful attempt."
+        },
+        {
+          "title": "Preceding attempts",
+          "description": "At least one failed attempt immediately preceding the successful run is strongly recommended. If none is shown, provide footage from a previous session on the same level."
+        },
+        {
+          "title": "Endscreen and menu",
+          "description": "Show the full completion endscreen without interruption. Exiting to the level menu is strongly recommended, not mandatory. For partial records, show the achieved progress."
+        },
+        {
+          "title": "Raw footage",
+          "description": "Provide downloadable original, unedited footage recorded with OBS Studio, NVIDIA ShadowPlay or AMD Software. Medal is not accepted as primary Tier 1 raw footage."
+        },
+        {
+          "title": "Audible clicks",
+          "description": "Every physical click or tap must be clearly audible."
+        },
+        {
+          "title": "Video quality",
+          "description": "Aim for smooth, readable 720p / 60 FPS. Persistent freezes or lag may result in rejection."
+        },
+        {
+          "title": "Cheat indicator",
+          "description": "Keep a visible cheat indicator throughout the run."
+        }
+      ]
+    },
+    {
+      "heading": "Tier 2 Evidence",
+      "rules": [
+        {
+          "title": "Winning attempt",
+          "description": "Only the successful attempt is required."
+        },
+        {
+          "title": "Level identification",
+          "description": "The level dropdown must be visible. Exiting to the level menu is recommended but not required."
+        },
+        {
+          "title": "Endscreen",
+          "description": "Show the completion endscreen, or achieved progress for a partial."
+        },
+        {
+          "title": "Audible clicks",
+          "description": "Clicks or taps must be audible, with more relaxed volume requirements."
+        },
+        {
+          "title": "Cheat indicator",
+          "description": "A visible cheat indicator is mandatory. Contact staff for an alternative if needed."
+        },
+        {
+          "title": "Raw footage",
+          "description": "Not universally required, but may be requested."
+        }
+      ]
+    },
+    {
+      "heading": "Private Copies",
+      "rules": [
+        {
+          "title": "Disclosure",
+          "description": "Disclose use of a private copy and provide its level ID."
+        },
+        {
+          "title": "Exact copy",
+          "description": "Provide the exact copy used during the successful attempt alongside the submission."
+        },
+        {
+          "title": "Preservation",
+          "description": "Do not modify or delete the copy until review concludes."
+        },
+        {
+          "title": "Inspection",
+          "description": "Disclose gameplay-affecting changes. Staff may compare the copy with the official version."
+        },
+        {
+          "title": "Late copies",
+          "description": "Copies may be provided afterward, but the submission will not receive review priority and may take considerably longer."
+        },
+        {
+          "title": "Missing evidence",
+          "description": "Failure to provide a requested copy may result in rejection if legitimacy cannot otherwise be established."
+        }
+      ]
+    },
+    {
+      "heading": "Modifications and Anti-Cheat",
+      "rules": [
+        {
+          "title": "Permitted modifications",
+          "description": "CBF, FPS bypass and non-gameplay-altering quality-of-life modifications are permitted under the applicable 240 TPS rules."
+        },
+        {
+          "title": "Prohibited assistance",
+          "description": "Bots, macros, noclip, speedhacks, altered hitboxes, TPS bypass and other illegitimate assistance are prohibited."
+        },
+        {
+          "title": "Disclosure",
+          "description": "Accurately disclose device, mod menu and relevant settings."
+        },
+        {
+          "title": "Evidence integrity",
+          "description": "Do not manipulate footage to misrepresent gameplay or conceal relevant evidence."
+        },
+        {
+          "title": "Additional evidence",
+          "description": "Staff may request original recordings, previous sessions, input recordings or technical settings at any tier."
+        },
+        {
+          "title": "Retention",
+          "description": "Retain original evidence until review concludes."
+        }
+      ]
+    },
+    {
+      "heading": "Competitive Scoring",
+      "rules": [
+        {
+          "title": "Full completions",
+          "description": "Accepted 100% records award the full level value."
+        },
+        {
+          "title": "Partial completions",
+          "description": "Qualifying Demon List partials award 50% of the current level value; below the designated threshold awards zero."
+        },
+        {
+          "title": "Point formula",
+          "description": "For rank r in a list of N levels, points = 25 + 475 × ((N − r)/(N − 1))^1.5, rounded to two decimals. A one-level list awards 500 points."
+        },
+        {
+          "title": "Non-stacking",
+          "description": "Only the highest-scoring accepted record per player per level counts."
+        },
+        {
+          "title": "Dynamic scoring",
+          "description": "Points adjust retroactively as list placements and sizes change."
+        },
+        {
+          "title": "Leaderboards",
+          "description": "Demon and Challenge points count toward their respective leaderboards and combined overall leaderboard."
+        }
+      ]
+    },
+    {
+      "heading": "Exceptions",
+      "rules": [
+        {
+          "title": "Recording failure",
+          "description": "A corrupted or full local recording may be replaced by a stream VOD only if clicks are exceptionally clear and staff unanimously approve."
+        },
+        {
+          "title": "Hardware limitations",
+          "description": "480p / 30 FPS may be allowed with evidence of hardware limits and clear raw clicks."
+        },
+        {
+          "title": "Trusted players",
+          "description": "Staff may excuse minor technical errors based on a proven history of legitimate top-level completions."
+        },
+        {
+          "title": "Livestreams",
+          "description": "Top 5 stream VODs may supplement evidence; simultaneous local OBS raw footage is still required unless an exception is approved."
+        },
+        {
+          "title": "Approval",
+          "description": "Exceptions are assessed individually and are never automatic."
+        }
+      ]
+    },
+    {
+      "heading": "Review and Enforcement",
+      "rules": [
+        {
+          "title": "Acceptance",
+          "description": "Only accepted records contribute points."
+        },
+        {
+          "title": "Review priority",
+          "description": "Missing private copies and additional evidence requests may delay review."
+        },
+        {
+          "title": "Independent review",
+          "description": "Questionable records may require multiple moderators to review them."
+        },
+        {
+          "title": "Rejection",
+          "description": "Records may be rejected when mandatory requirements are not met or legitimacy cannot be established."
+        },
+        {
+          "title": "Reevaluation",
+          "description": "Accepted records may be reopened when credible new evidence emerges."
+        },
+        {
+          "title": "Reversal",
+          "description": "Revoking acceptance removes the associated scoring contribution."
+        },
+        {
+          "title": "Appeals",
+          "description": "Players may appeal with additional evidence."
+        }
+      ]
+    },
+    {
+      "heading": "Privacy and Confidentiality",
+      "rules": [
+        {
+          "title": "Confidential evidence",
+          "description": "Private submission evidence and incidental personal information must be kept confidential."
+        },
+        {
+          "title": "Restricted access",
+          "description": "Only authorized staff involved in review may access private evidence."
+        },
+        {
+          "title": "Impartiality",
+          "description": "Personal information unrelated to legitimacy must not influence review."
+        },
+        {
+          "title": "Reporting",
+          "description": "Report unauthorized disclosure to senior administration."
+        },
+        {
+          "title": "Staff obligations",
+          "description": "Reviewers are subject to the Staff Conduct & Confidentiality Agreement, including its safety and legal reporting exceptions."
+        }
+      ]
+    }
+  ]
+},
+  "staff": {
+  "title": "Staff Conduct & Confidentiality",
+  "subtitle": "Professional standards for staff handling submissions, evidence and list decisions.",
+  "sections": [
+    {
+      "heading": "Staff Responsibilities",
+      "rules": [
+        {
+          "title": "Professional conduct",
+          "description": "Treat players respectfully and use staff privileges only for authorized duties."
+        },
+        {
+          "title": "Accountability",
+          "description": "Explain review decisions and escalate issues outside your authority."
+        }
+      ]
+    },
+    {
+      "heading": "Confidentiality Agreement",
+      "rules": [
+        {
+          "title": "Confidential information",
+          "description": "Personal information incidentally disclosed through raw footage, private communications or investigations must remain confidential."
+        },
+        {
+          "title": "Authorized access",
+          "description": "Access evidence only for legitimate assigned staff duties."
+        },
+        {
+          "title": "Prohibited disclosure",
+          "description": "Do not publicly disclose, distribute, reproduce, ridicule or exploit confidential information."
+        },
+        {
+          "title": "Exceptions",
+          "description": "Appropriate reporting of suspected criminal activity, abuse, credible threats, serious safety concerns or legally required disclosures is permitted. Use appropriate channels rather than public circulation."
+        },
+        {
+          "title": "Continuing obligations",
+          "description": "Confidentiality continues after resignation, demotion or removal."
+        }
+      ]
+    },
+    {
+      "heading": "Evidence Handling",
+      "rules": [
+        {
+          "title": "Retention",
+          "description": "Do not retain unnecessary personal copies of confidential evidence after review concludes."
+        },
+        {
+          "title": "Secure handling",
+          "description": "Do not share private evidence links with unauthorized people."
+        }
+      ]
+    },
+    {
+      "heading": "Conflicts of Interest",
+      "rules": [
+        {
+          "title": "Disclosure",
+          "description": "Disclose conflicts and recuse yourself when impartial review is not possible."
+        }
+      ]
+    },
+    {
+      "heading": "Impartiality",
+      "rules": [
+        {
+          "title": "Fair review",
+          "description": "Apply the same published requirements regardless of personal relationships or unrelated private information."
+        }
+      ]
+    },
+    {
+      "heading": "Abuse of Authority",
+      "rules": [
+        {
+          "title": "Misuse",
+          "description": "Do not use staff access to harass, intimidate or gain personal advantage."
+        }
+      ]
+    },
+    {
+      "heading": "Internal Investigations",
+      "rules": [
+        {
+          "title": "Reporting",
+          "description": "Report suspected staff misconduct to senior administration; restrict investigation access to authorized staff."
+        }
+      ]
+    },
+    {
+      "heading": "Disciplinary Action",
+      "rules": [
+        {
+          "title": "Confidentiality breaches",
+          "description": "Unauthorized disclosure is grounds for immediate removal from the List Team and permanent revocation of staff privileges."
+        }
+      ]
+    },
+    {
+      "heading": "Removal and Resignation",
+      "rules": [
+        {
+          "title": "Access revocation",
+          "description": "Remove staff access when duties end; confidentiality obligations remain."
+        }
+      ]
+    }
+  ]
+},
   "demon": { title: "THE HARDEST DEMONS LIST", subtitle: "Rated, verified Extreme Demons — ranked from hardest to easiest.", sections: [
     { heading: "Placement Guidelines", rules: [
       { title: "Verification", description: "Every level must be legitimately verified from 0% to 100% and uploaded to ihPS." },
@@ -154,6 +528,7 @@ const RULES: Record<string, ListRules> = {
     { heading: "Rankings and Transfer", rules: [
       { title: "Estimated Rankings", description: "Placements are provisional estimates of eventual full-level difficulty." },
       { title: "Gameplay Updates", description: "Significant buffs or nerfs may require reevaluation." },
+      { title: "No Record Submissions", description: "The Future Demon List does not accept records. Legitimate verification makes a level eligible for transfer to the Demon List once rated Extreme Demon." },
       { title: "After Verification", description: "Once verified, the level leaves the Future List; it may join the Demon List once rated Extreme Demon and otherwise eligible." },
       { title: "Removal", description: "Abandoned, demonstrably impossible, or no-longer-realistically-verifiable levels may be removed after review." },
     ] },
@@ -166,6 +541,8 @@ const links = [
   { slug: "impossible", label: "ILL Placement" },
   { slug: "impossible-records", label: "ILL Records" },
   { slug: "future-demon", label: "Future List" },
+  { slug: "records", label: "Record Submissions" },
+  { slug: "staff", label: "Staff Conduct & Confidentiality" },
 ];
 
 export function generateStaticParams() {
@@ -185,33 +562,30 @@ export default async function RulesPage({ params }: { params: Promise<{ list: st
           <Link href="/" className="rounded-md border border-[#45454d] bg-[#27272d] px-4 py-2 text-xs font-bold transition hover:border-[#C83242]">← Back to Lists</Link>
         </div>
       </header>
-      <div className="mx-auto max-w-[1200px] px-4 pb-20 pt-10 sm:px-6">
+      <div className="mx-auto max-w-[1200px] px-4 pb-20 pt-6 sm:px-6">
         <div className="mb-7">
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[.22em] text-[#C83242]">IHPS · LIST GUIDELINES</p>
-          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{data.title}</h1>
+          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[.22em] text-[#C83242]">IHPS · OFFICIAL RULEBOOK</p>
+          <h1 className="text-2xl font-black tracking-tight sm:text-4xl">{data.title}</h1>
           <p className="mt-2 text-sm text-[#cfa9ae]">{data.subtitle}</p>
         </div>
-        <nav aria-label="Choose a list's rules" className="mb-7 flex flex-wrap gap-2">
-          {links.map(({ slug, label }) => (
-            <Link key={slug} href={`/rules/${slug}`} aria-current={slug === list ? "page" : undefined}
-              className={`rounded-md border px-3 py-2 text-xs font-bold transition ${slug === list ? "border-[#C83242] bg-[#C83242] text-white" : "border-[#45454d] bg-[#26262c] text-white hover:border-[#C83242]"}`}>
-              {label}
-            </Link>
-          ))}
-        </nav>
         <div className="grid items-start gap-5 lg:grid-cols-[245px_minmax(0,1fr)]">
-          <aside className="rounded-xl border border-[#35353d] bg-[#1c1c21] p-5 lg:sticky lg:top-5">
-            <h2 className="mb-4 text-sm font-extrabold uppercase tracking-wider text-[#C83242]">Table of Contents</h2>
-            <nav aria-label="Page sections" className="flex flex-col gap-1">
-              {data.sections.map((section, i) => (
-                <a key={section.heading} href={`#section-${i + 1}`}
-                  className="rounded-md px-2 py-2 text-sm text-[#c5c5cd] transition hover:bg-[#303037] hover:text-[#C83242]">
-                  <span className="mr-2 font-bold text-[#C83242]">{String(i + 1).padStart(2, "0")}</span>{section.heading}
-                </a>
-              ))}
+          <aside className="space-y-3 lg:sticky lg:top-5">
+            <details className="rounded-lg border border-[#35353d] bg-[#1c1c21] p-3 lg:hidden">
+              <summary className="cursor-pointer text-sm font-bold">{links.find(x=>x.slug===list)?.label}</summary>
+              <nav className="mt-3 grid gap-1">{links.map(x=><Link key={x.slug} href={`/rules/${x.slug}`} className={`rounded px-2 py-2 text-sm ${x.slug===list?"bg-[#351e25] text-[#f18b98]":"text-gray-300"}`}>{x.label}</Link>)}</nav>
+            </details>
+            <nav className="hidden rounded-lg border border-[#35353d] bg-[#1c1c21] p-3 lg:block" aria-label="Rulebooks">
+              {[["Placement guidelines",["demon","challenge","impossible","future-demon"]],["Record guidelines",["records","impossible-records"]],["Governance",["staff"]]].map(([heading,slugs])=><div key={String(heading)} className="mb-3"><p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">{heading}</p>{links.filter(x=>slugs.includes(x.slug)).sort((a,b)=>slugs.indexOf(a.slug)-slugs.indexOf(b.slug)).map(x=><Link key={x.slug} href={`/rules/${x.slug}`} aria-current={x.slug===list?"page":undefined} className={`block rounded px-2 py-2 text-sm ${x.slug===list?"bg-[#351e25] font-bold text-[#f18b98]":"text-gray-300 hover:bg-[#303037]"}`}>{x.label}</Link>)}</div>)}
             </nav>
+            <details className="rounded-lg border border-[#35353d] bg-[#1c1c21] p-3">
+              <summary className="cursor-pointer text-sm font-bold">Table of contents</summary>
+              <nav className="mt-2 grid gap-1">{data.sections.map((section,i)=><a key={section.heading} href={`#section-${i+1}`} className="px-2 py-1.5 text-sm text-gray-300 hover:text-white"><span className="mr-2 text-[#f18b98]">{String(i+1).padStart(2,"0")}</span>{section.heading}</a>)}</nav>
+            </details>
           </aside>
           <div className="min-w-0">
+            {list==="records"&&<div className="mb-5 grid grid-cols-2 gap-2">{["Tier 1 · #1–5","Tier 2 · #6+"].map(t=><div key={t} className="rounded-lg border border-[#35353d] bg-[#202026] p-3 text-sm font-bold">{t}</div>)}<Link href="/submit" className="col-span-2 rounded-lg bg-[#C83242] p-3 text-center text-sm font-bold">Submit a record →</Link></div>}
+            {["demon","challenge"].includes(list)&&<Link href="/rules/records" className="mb-4 block rounded-lg border border-[#35353d] p-3 text-sm text-[#f18b98]">View record submission guidelines →</Link>}
+            {["records","impossible-records","impossible"].includes(list)&&<Link href="/rules/staff" className="mb-4 block text-sm text-[#f18b98]">Staff conduct & confidentiality →</Link>}
             {data.sections.map((section, sectionIndex) => (
               <section id={`section-${sectionIndex + 1}`} key={section.heading}
                 className="mb-5 scroll-mt-6 overflow-hidden rounded-xl border border-[#35353d] bg-[#1c1c21]">
@@ -223,8 +597,8 @@ export default async function RulesPage({ params }: { params: Promise<{ list: st
                 </div>
                 <ol className="divide-y divide-[#35353d]">
                   {section.rules.map((item, index) => (
-                    <li key={item.title} className="flex items-start gap-4 px-5 py-5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#801D29] bg-[#351e25] text-xs font-bold text-[#C83242]">{index + 1}</span>
+                    <li key={item.title} id={`rule-${sectionIndex+1}-${index+1}`} className="flex scroll-mt-4 items-start gap-3 px-3 py-3 sm:px-5">
+                      <a href={`#rule-${sectionIndex+1}-${index+1}`} className="shrink-0 text-xs font-bold text-[#f18b98]" aria-label={`Link to rule ${sectionIndex+1}.${index+1}`}>{({demon:"DL",challenge:"CL",records:"RS",staff:"SC",impossible:"ILL","impossible-records":"IR","future-demon":"FDL"} as Record<string,string>)[list]} {sectionIndex+1}.{index+1}</a>
                       <div>
                         <h3 className="text-sm font-bold text-white">{item.title}</h3>
                         <p className="mt-1 text-sm leading-6 text-[#d1d1d8]">{item.description}</p>
