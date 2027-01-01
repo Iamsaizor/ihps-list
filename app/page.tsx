@@ -857,8 +857,13 @@ export default function Home() {
             })}
             <Link href="/leaderboards" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">LEADERBOARDS</Link>
             <Link href="/submit" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">SUBMIT A RECORD</Link>
-            <Link href="/rng" className="rounded-lg bg-ihps-500 px-3 py-2.5 font-extrabold text-white">RNG BETA</Link>
-            {rngAccess && <Link href="/rng-test" className="rounded-lg bg-ihps-500 px-3 py-2.5 font-extrabold text-white">RNG TEST</Link>}
+            <div className="relative" onClick={(event) => event.stopPropagation()}>
+              <button type="button" aria-haspopup="menu" aria-expanded={openDropdown === "games"} onClick={() => setOpenDropdown(openDropdown === "games" ? null : "games")} className="flex items-center gap-2 rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-gray-300 hover:text-white sm:px-4 sm:text-sm">GAMES <span aria-hidden="true">{openDropdown === "games" ? "▴" : "▾"}</span></button>
+              {openDropdown === "games" && <div role="menu" aria-label="Games" className="absolute right-0 top-full z-50 w-48 pt-2"><div className="rounded-xl border border-white/15 bg-[#222228] p-1.5 shadow-2xl">
+                <Link role="menuitem" href="/rng" className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-bold hover:bg-white/10">RNG <span className="rounded bg-ihps-500/20 px-1.5 py-0.5 text-xs text-ihps-400">BETA</span></Link>
+                {rngAccess && <Link role="menuitem" href="/rng-test" className="block rounded-lg px-3 py-2.5 text-sm font-bold hover:bg-white/10">RNG TEST</Link>}
+              </div></div>}
+            </div>
             {canAccessAdmin && (
               <Link href="/admin/dashboard" className="rounded-lg bg-[#29292f] px-3 py-2.5 text-xs font-extrabold text-ihps-400 transition hover:bg-[#36363f] hover:text-ihps-300 sm:px-4 sm:text-sm">ADMIN DASHBOARD</Link>
             )}
