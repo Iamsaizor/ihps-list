@@ -122,6 +122,13 @@ function compactTagColor(name: string): string {
   return "border-[#484848] bg-[#303030] text-[#d0d0d0]";
 }
 
+function compactTagOrder(name: string): number {
+  const color = compactTagColor(name);
+  const order = ["bg-[#422328]", "bg-[#403021]", "bg-[#332640]", "bg-[#233447]", "bg-[#203a30]", "bg-[#303030]"];
+  const index = order.findIndex((token) => color.includes(token));
+  return index < 0 ? order.length : index;
+}
+
 type Tooltip = {
   text: string;
   x: number;
@@ -713,7 +720,7 @@ export default function Home() {
 
     return tags.filter(
       (tag) => ids.has(tag.id)
-    );
+    ).sort((a, b) => compactTagOrder(a.name) - compactTagOrder(b.name) || a.name.localeCompare(b.name));
   }, [selectedId, levelTags, tags]);
 
   // ==========================================================
