@@ -112,6 +112,16 @@ function tagGroup(name: string): string {
   return Object.entries(FILTER_TAG_GROUPS).find(([, names]) => names.includes(name))?.[0] ?? "OTHER TAGS";
 }
 
+function compactTagColor(name: string): string {
+  const group = tagGroup(name);
+  if (["Learny", "Memory", "Nerve Control"].includes(name)) return "border-[#624674] bg-[#332640] text-[#c6a0ed]";
+  if (group === "GAMEPLAY STYLE" || ["Chokepoints", "End-Heavy", "Beginning-Heavy", "Unbalanced"].includes(name)) return "border-[#705032] bg-[#403021] text-[#e8b17a]";
+  if (group === "DIFFICULTY CHARACTERISTICS") return "border-[#74404a] bg-[#422328] text-[#f19b9b]";
+  if (group === "GAMEMODES") return "border-[#3c5776] bg-[#233447] text-[#93bce9]";
+  if (group === "ILL EXCLUSIVE") return "border-[#32634f] bg-[#203a30] text-[#93d6b5]";
+  return "border-[#484848] bg-[#303030] text-[#d0d0d0]";
+}
+
 type Tooltip = {
   text: string;
   x: number;
@@ -1107,7 +1117,7 @@ export default function Home() {
                 ============================================ */}
 
                 {currentTags.length > 0 && (
-                  <div className="mt-3 flex max-w-[760px] flex-wrap gap-1.5">
+                  <div className="mt-2 flex w-full flex-wrap items-center gap-[3px]">
                     {currentTags.map((tag) => (
                       <button
                         key={tag.id}
@@ -1140,10 +1150,9 @@ export default function Home() {
                         onMouseLeave={() =>
                           setTooltip(null)
                         }
-                        className={`rounded-md border px-2 py-1 text-sm transition ${
-                          selectedTag === tag.id
-                            ? "border-ihps-500 bg-ihps-500/20 text-ihps-300"
-                            : "border-gray-500 bg-[#222227]/80 hover:border-ihps-500"
+                        aria-pressed={selectedTag === tag.id}
+                        className={`inline-flex max-w-full items-center rounded-[3px] border px-[5px] py-[2px] text-[11px] font-medium leading-[13px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80 hover:brightness-125 ${compactTagColor(tag.name)} ${
+                          selectedTag === tag.id ? "ring-1 ring-white/80" : ""
                         }`}
                       >
                         {tag.name}
